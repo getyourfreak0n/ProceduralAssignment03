@@ -10,10 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 235a53fa1f78c6b49b09184365ee39b2, type: 3}
-  m_Name: Pistol
+  m_Name: Shotgun
   m_EditorClassIdentifier: Assembly-CSharp::Code.WeaponSO
-  Name: Pistol
+  Name: Shotgun
   Type: 1
-  Damage: 15
-  Range: 20
-  Speed: 5
+  CriticalChance: 100
+  CriticalMultiplier: 0.1
+  Damage: 50
+  Range: 10
+  Speed: 1

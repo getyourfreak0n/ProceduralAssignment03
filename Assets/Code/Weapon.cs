@@ -4,36 +4,37 @@ namespace Code
 {
     public class Weapon : MonoBehaviour
     {
-        [SerializeField] WeaponSO weaponData;
+        [SerializeField] WeaponSO _weaponData;
 
-        string _name;
-        WeaponType  _type;
-        
-        float _damage;
-        float _range;
-        float _speed;
-        float _criticalChance;
-        float _criticalDamage;
+        public MeshRenderer MeshRenderer => _meshRenderer;
+        public Material Material => _material;
+        public WeaponSO WeaponData => _weaponData;
+
+        MeshRenderer _meshRenderer;
+        SphereCollider _collider;
+        Material _material;
 
         void Awake()
         {
-            WeaponInitializer();
+            _meshRenderer = GetComponent<MeshRenderer>();
+            _collider = GetComponent<SphereCollider>();
+            _material = _meshRenderer.material;
         }
 
-        void WeaponInitializer()
+        void OnEnable()
         {
-            _damage =  weaponData.Damage;
-            _criticalChance = weaponData.CriticalChance;
-            _criticalDamage = weaponData.CriticalDamage;
-            _speed = weaponData.Speed;
+            WeaponHandler.Pickup += OnPickUp;
         }
 
-        void UpdateWeapon(WeaponSO newWeapon)
+        void OnDisable()
         {
-            _damage =  newWeapon.Damage;
-            _criticalChance = newWeapon.CriticalChance;
-            _criticalDamage = newWeapon.CriticalDamage;
-            _speed = newWeapon.Speed;
+            WeaponHandler.Pickup -= OnPickUp;
+        }
+
+        void OnPickUp(Weapon pickedWeapon)
+        {
+            _meshRenderer.enabled = pickedWeapon != this;
+            _collider.enabled = pickedWeapon != this;
         }
     }
 }

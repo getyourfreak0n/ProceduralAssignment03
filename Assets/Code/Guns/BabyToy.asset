@@ -10,10 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 235a53fa1f78c6b49b09184365ee39b2, type: 3}
-  m_Name: Knife
+  m_Name: BabyToy
   m_EditorClassIdentifier: Assembly-CSharp::Code.WeaponSO
-  Name: Knife
+  Name: BabyToy
   Type: 0
-  Damage: 30
-  Range: 5
-  Speed: 10
+  CriticalChance: 100
+  CriticalMultiplier: 0.1
+  Damage: 100
+  Range: 100
+  Speed: 100
