@@ -14,8 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Code.WeaponSO
   Name: Knife
   Type: 0
-  CriticalChance: 0
-  CriticalMultiplier: 0.1
   Damage: 30
-  Range: 5
-  Speed: 10
+  AttackSpeed: 10
+  AttackRange: 5
+  CriticalChance: 20
+  CriticalMultiplier: 2
+  RandomRange:
+    DamageRandom: {x: 1, y: 100}
+    AttackRangeRandom: {x: 1, y: 250}
+    AttackSpeedRandom: {x: 1, y: 20}
+    ChanceRandom: {x: 1, y: 100}
+    MultiplierRandom: {x: 1, y: 2}
+  RandomMin: 0
+  RandomMax: 0
