@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace Code
+namespace Code.Guns
 {
     public enum WeaponType
     {

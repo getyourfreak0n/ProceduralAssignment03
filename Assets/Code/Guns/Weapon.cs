@@ -1,6 +1,7 @@
+using Code.Player;
 using UnityEngine;
 
-namespace Code
+namespace Code.Guns
 {
     public class Weapon : MonoBehaviour
     {

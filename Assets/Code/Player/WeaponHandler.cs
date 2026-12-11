@@ -1,7 +1,9 @@
 using System;
+using Code.Guns;
+using Code.Managers;
 using UnityEngine;
 
-namespace Code
+namespace Code.Player
 {
     public class WeaponHandler : MonoBehaviour
     {
@@ -53,10 +55,11 @@ namespace Code
                 UpdateWeapon(weapon.WeaponData, weapon.Material);
                 _currentWeapon = weapon.WeaponData;
                 Pickup?.Invoke(weapon);
+                Damage = _event.TriggerAddRandom(Damage, Ranges.DamageRandom);
             }
         }
         
-        void WeaponInitializer()
+        public void WeaponInitializer()
         {
             Type = _currentWeapon.Type;
             
@@ -66,7 +69,8 @@ namespace Code
             CriticalChance = _currentWeapon.CriticalChance;
             CriticalMultiplier = _currentWeapon.CriticalMultiplier;
             
-            Debug.Log($"{Type}, {Damage}, {Range}, {Speed}, {CriticalChance}, {CriticalMultiplier}");
+            Debug.Log($"WeaponType:{Type},Damage:{Damage}, AttackRange:{Range}, AttackSpeed:{Speed}," +
+                      $" CriticalChance:{CriticalChance}, CriticalMultiplier:{CriticalMultiplier}");
         }
 
         void UpdateWeapon(WeaponSO newWeapon, Material newMaterial)
@@ -82,21 +86,22 @@ namespace Code
             CriticalChance = newWeapon.CriticalChance;
             CriticalMultiplier = newWeapon.CriticalMultiplier;
             
-            Debug.Log($"{Type}, {Damage}, {Range}, {Speed}, {CriticalChance}, {CriticalMultiplier}");
+            Debug.Log($"WeaponType:{Type},Damage:{Damage}, AttackRange:{Range}, AttackSpeed:{Speed}," +
+                      $" CriticalChance:{CriticalChance}, CriticalMultiplier:{CriticalMultiplier}");
         }
 
-        void OnAddRandom(float data, Vector2 range)
-        {
-            _currentWeapon.AddRandomStat(data, range);
-            
-            Debug.Log($"{data}, {range}");
+        float OnAddRandom(float data, Vector2 range)
+        { 
+            var newData =_currentWeapon.AddRandomStat(data, range);
+            Debug.Log(newData);
+            return newData;
         }
 
-        void OnSubtractRandom(float data, Vector2 range)
+        float OnSubtractRandom(float data, Vector2 range)
         {
-            _currentWeapon.SubtractRandomStat(data, range);
-            
-            Debug.Log($"{data}, {range}");
+            var newData = _currentWeapon.SubtractRandomStat(data, range);
+            Debug.Log(newData);
+            return newData;
         }
         
         int CriticalDamage()

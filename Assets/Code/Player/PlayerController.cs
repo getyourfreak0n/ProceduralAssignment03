@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Code
+namespace Code.Player
 {
     public class PlayerController : MonoBehaviour
     {

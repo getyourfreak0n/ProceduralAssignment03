@@ -1,3 +1,5 @@
+using Code.Managers;
+using Code.Player;
 using UnityEngine;
 
 namespace Code
@@ -5,18 +7,14 @@ namespace Code
     public class SomeScript : MonoBehaviour
     {
         EventManager _event;
-        WeaponHandler _weaponHandler;
-
-        void Awake()
-        {
-            _event = EventManager.Instance;
-            _weaponHandler = FindAnyObjectByType<WeaponHandler>();
-        }
+        [SerializeField] WeaponHandler weaponHandler;
 
         void Start()
         {
+            _event = EventManager.Instance;
+
             //broadcasting the event while passing the required arguments
-            _event.TriggerAddRandom(_weaponHandler.Damage, _weaponHandler.Ranges.DamageRandom);   
+            _event.TriggerAddRandom(weaponHandler.Damage, weaponHandler.Ranges.DamageRandom);   
         }
     }
 }

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Code
+namespace Code.Managers
 {
     public class EventManager : MonoBehaviour
     {
@@ -9,8 +9,8 @@ namespace Code
         public static EventManager Instance;
         
         // Events
-        public event Action<float,Vector2> AddRandom; 
-        public event Action<float,Vector2> SubtractRandom;
+        public event Func<float,Vector2, float> AddRandom; 
+        public event Func<float,Vector2, float> SubtractRandom;
        
         
         // singleton safety check
@@ -27,13 +27,14 @@ namespace Code
 
         
         // Invocation methods
-        public void TriggerAddRandom(float data, Vector2 range)
+        public float TriggerAddRandom(float data, Vector2 range)
         {
-            AddRandom?.Invoke(data, range);
+            return AddRandom?.Invoke(data, range) ?? data;
         }
-        public void TriggerSubtractRandom(float data, Vector2 range)
+
+        public float TriggerSubtractRandom(float data, Vector2 range)
         {
-            SubtractRandom?.Invoke(data, range);
+            return SubtractRandom?.Invoke(data, range) ?? data;
         }
     }
 }
